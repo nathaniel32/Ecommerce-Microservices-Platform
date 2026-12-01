@@ -66,7 +66,7 @@ public class CategoryService {
         category.setName(request.name());
 
         if (request.status() != null) {
-            category.setStatus(Category.CategoryStatus.valueOf(request.status().toUpperCase()));
+            category.setStatus(request.status());
         }
 
         if (request.parentId() == null) {
@@ -84,7 +84,7 @@ public class CategoryService {
             category.getId(),
             category.getName(),
             category.getParent() != null ? category.getParent().getId() : null,
-            category.getStatus().name()
+            category.getStatus()
         );
     }
 }

@@ -9,10 +9,15 @@ CREATE TABLE categories (
 CREATE TABLE products (
     id BIGSERIAL PRIMARY KEY,
     category_id BIGINT NOT NULL,
+    name VARCHAR(200) NOT NULL,
+    description TEXT,
+    status VARCHAR(20) NOT NULL DEFAULT 'DRAFT' CHECK (status IN ('DRAFT', 'ACTIVE', 'ARCHIVED')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_product_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE RESTRICT
 );
 
-CREATE TABLE product_variants (
+CREATE TABLE variants (
     id BIGSERIAL PRIMARY KEY,
     product_id BIGINT NOT NULL,
     sku VARCHAR(50) NOT NULL UNIQUE,
@@ -27,7 +32,10 @@ CREATE TABLE product_variants (
     product_images TEXT[] NOT NULL DEFAULT '{}',
     attributes JSONB NOT NULL DEFAULT '{}'::jsonb,
     status VARCHAR(20) NOT NULL DEFAULT 'DRAFT' CHECK (status IN ('DRAFT', 'ACTIVE', 'OUT_OF_STOCK', 'ARCHIVED')),
+    is_default BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_variant_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
 );
+
+CREATE UNIQUE INDEX uq_product_default_variant ON variants(product_id) WHERE is_default = TRUE;

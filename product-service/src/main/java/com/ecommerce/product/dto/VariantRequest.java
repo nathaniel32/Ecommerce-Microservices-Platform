@@ -4,6 +4,8 @@ package com.ecommerce.product.dto;
 import java.math.BigDecimal;
 import java.util.Map;
 
+import com.ecommerce.product.entity.ProductVariant.VariantStatus;
+
 public record VariantRequest(
     Long productId,
     String sku,
@@ -17,5 +19,5 @@ public record VariantRequest(
     Integer heightCm,
     String[] productImages,
     Map<String, Object> attributes,
-    String status
+    VariantStatus status
 ) {}

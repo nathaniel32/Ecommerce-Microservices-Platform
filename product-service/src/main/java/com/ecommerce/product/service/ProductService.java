@@ -60,13 +60,20 @@ public class ProductService {
             .orElseThrow(() -> new RuntimeException("Category not found"));
 
         product.setCategory(category);
+        product.setName(request.name());
+        product.setDescription(request.description());
     }
 
     private ProductResponse toResponse(Product product) {
         return new ProductResponse(
             product.getId(),
             product.getCategory().getId(),
-            product.getCategory().getName()
+            product.getCategory().getName(),
+            product.getName(),
+            product.getDescription(),
+            product.getStatus(),
+            product.getCreatedAt(),
+            product.getUpdatedAt()
         );
     }
 }

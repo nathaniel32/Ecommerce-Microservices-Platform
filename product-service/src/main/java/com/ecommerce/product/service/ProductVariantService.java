@@ -107,7 +107,7 @@ public class ProductVariantService {
         );
 
         if (request.status() != null) {
-            variant.setStatus(ProductVariant.VariantStatus.valueOf(request.status().toUpperCase()));
+            variant.setStatus(request.status());
         }
     }
 
@@ -126,7 +126,7 @@ public class ProductVariantService {
             variant.getHeightCm(),
             variant.getProductImages(),
             variant.getAttributes(),
-            variant.getStatus().name(),
+            variant.getStatus(),
             variant.getCreatedAt(),
             variant.getUpdatedAt()
         );

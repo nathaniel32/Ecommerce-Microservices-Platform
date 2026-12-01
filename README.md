@@ -6,8 +6,8 @@ A scalable e-commerce backend built with **Spring Boot**, following a microservi
 
 * **Framework:** Spring Boot, Spring Cloud Gateway
 * **Communication:**
-  * **Client $\leftrightarrow$ Gateway:** REST API (JSON over HTTP)
-  * **Internal Sync (Real-time):** RPC (gRPC / OpenFeign)
+  * **Client $\leftrightarrow$ Gateway:** REST API
+  * **Internal Sync (Real-time):** RPC
   * **Internal Async (Event-driven):** RabbitMQ
 * **Data Persistence:** PostgreSQL, Spring Data JPA, Jakarta Persistence (Hibernate)
 * **Observability:** EFK Stack (Elasticsearch, Fluent Bit, Kibana)
@@ -46,15 +46,19 @@ flowchart TD
     GW --> Payment[Payment Service]
     GW --> Shipping[Shipping Service]
 
-    %% Real-time RPC Calls
-    Order -.->|RPC Real-time| Product
+    %% Real-time RPC Calls (Validation & Stock Reservation)
     Order -.->|RPC Real-time| Cart
+    Order -.->|RPC Real-time| Product
     Order -.->|RPC Real-time| Promo
-    Order -.->|RPC Real-time| Payment
 
     %% Async Messaging via RabbitMQ
-    Payment -->|Publish PaymentSucceeded| MQ((RabbitMQ))
+    Order -->|Publish OrderCreated| MQ((RabbitMQ))
+    MQ -->|Consume| Payment
+
+    Payment -->|Publish PaymentSucceeded / Failed| MQ
     MQ -->|Consume| Order
+    MQ -->|Consume| Product
+    MQ -->|Consume| Cart
     MQ -->|Consume| Shipping
     MQ -->|Consume| Notif[Notification Service]
 
@@ -72,3 +76,4 @@ flowchart TD
     Order -.->|Logs| EFK[EFK Stack]
     Payment -.->|Logs| EFK
     Shipping -.->|Logs| EFK
+```

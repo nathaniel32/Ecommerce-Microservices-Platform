@@ -58,12 +58,15 @@ flowchart TD
     MQ -->|Consume| Shipping
     MQ -->|Consume| Notif[Notification Service]
 
-    %% Databases
-    User --- DB1[(PostgreSQL)]
-    Product --- DB2[(PostgreSQL)]
-    Order --- DB3[(PostgreSQL)]
-    Payment --- DB4[(PostgreSQL)]
-    Shipping --- DB5[(PostgreSQL)]
+    %% Database per Service
+    User --- DB1[(user_db)]
+    Product --- DB2[(product_db)]
+    Cart --- DB3[(cart_db)]
+    Promo --- DB4[(promo_db)]
+    Order --- DB5[(order_db)]
+    Payment --- DB6[(payment_db)]
+    Shipping --- DB7[(shipping_db)]
+    Notif --- DB8[(notification_db)]
 
     %% Centralized Logging
     Order -.->|Logs| EFK[EFK Stack]

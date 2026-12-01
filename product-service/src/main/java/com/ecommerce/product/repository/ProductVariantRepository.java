@@ -12,7 +12,5 @@ public interface ProductVariantRepository extends JpaRepository<ProductVariant, 
 
     Optional<ProductVariant> findBySku(String sku);
 
-    List<ProductVariant> findByStatus(
-        ProductVariant.VariantStatus status
-    );
+    List<ProductVariant> findByStatus(ProductVariant.VariantStatus status);
 }

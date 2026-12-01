@@ -40,8 +40,7 @@ public class CategoryService {
     public CategoryResponse update(Long id, CategoryRequest request) {
         Category category = getCategory(id);
 
-        if (request.parentId() != null &&
-            request.parentId().equals(id)) {
+        if (request.parentId() != null && request.parentId().equals(id)) {
             throw new IllegalArgumentException("Category cannot be its own parent");
         }
 
@@ -60,17 +59,14 @@ public class CategoryService {
     }
 
     private void updateEntity(Category category, CategoryRequest request) {
-        if (request.name() == null ||
-            request.name().isBlank()) {
+        if (request.name() == null || request.name().isBlank()) {
             throw new IllegalArgumentException("Name is required");
         }
 
         category.setName(request.name());
 
         if (request.status() != null) {
-            category.setStatus(
-                Category.CategoryStatus.valueOf(request.status().toUpperCase())
-            );
+            category.setStatus(Category.CategoryStatus.valueOf(request.status().toUpperCase()));
         }
 
         if (request.parentId() == null) {

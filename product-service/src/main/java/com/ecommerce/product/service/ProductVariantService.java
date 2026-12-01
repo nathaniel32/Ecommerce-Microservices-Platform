@@ -17,10 +17,7 @@ public class ProductVariantService {
     private final ProductVariantRepository variantRepository;
     private final ProductRepository productRepository;
 
-    public ProductVariantService(
-        ProductVariantRepository variantRepository,
-        ProductRepository productRepository
-    ) {
+    public ProductVariantService(ProductVariantRepository variantRepository, ProductRepository productRepository) {
         this.variantRepository = variantRepository;
         this.productRepository = productRepository;
     }
@@ -65,30 +62,21 @@ public class ProductVariantService {
 
     private ProductVariant getVariant(Long id) {
         return variantRepository.findById(id)
-            .orElseThrow(() ->
-                new RuntimeException("Variant not found: " + id)
-            );
+            .orElseThrow(() -> new RuntimeException("Variant not found: " + id));
     }
 
-    private void updateEntity(
-        ProductVariant variant,
-        VariantRequest request
-    ) {
+    private void updateEntity(ProductVariant variant, VariantRequest request) {
         if (request.productId() == null ||
             request.sku() == null || request.sku().isBlank() ||
             request.name() == null || request.name().isBlank() ||
             request.price() == null ||
             request.price().signum() < 0) {
-            throw new IllegalArgumentException(
-                "Product, SKU, name and valid price are required"
-            );
+            throw new IllegalArgumentException("Product, SKU, name and valid price are required");
         }
 
         Product product = productRepository
             .findById(request.productId())
-            .orElseThrow(() ->
-                new RuntimeException("Product not found")
-            );
+            .orElseThrow(() -> new RuntimeException("Product not found"));
 
         variant.setProduct(product);
         variant.setSku(request.sku());
@@ -111,21 +99,15 @@ public class ProductVariantService {
         );
 
         variant.setProductImages(
-            request.productImages() != null
-                ? request.productImages() : new String[0]
+            request.productImages() != null ? request.productImages() : new String[0]
         );
 
         variant.setAttributes(
-            request.attributes() != null
-                ? request.attributes() : java.util.Map.of()
+            request.attributes() != null ? request.attributes() : java.util.Map.of()
         );
 
         if (request.status() != null) {
-            variant.setStatus(
-                ProductVariant.VariantStatus.valueOf(
-                    request.status().toUpperCase()
-                )
-            );
+            variant.setStatus(ProductVariant.VariantStatus.valueOf(request.status().toUpperCase()));
         }
     }
 

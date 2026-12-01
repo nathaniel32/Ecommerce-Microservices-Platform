@@ -2,7 +2,7 @@
 package com.ecommerce.product.controller;
 
 import com.ecommerce.product.dto.*;
-import com.ecommerce.product.service.ProductServiceImpl;
+import com.ecommerce.product.service.ProductService;
 
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
@@ -13,9 +13,9 @@ import java.util.List;
 @RequestMapping("/api/products")
 public class ProductController {
 
-    private final ProductServiceImpl service;
+    private final ProductService service;
 
-    public ProductController(ProductServiceImpl service) {
+    public ProductController(ProductService service) {
         this.service = service;
     }
 
@@ -31,17 +31,12 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProductResponse create(
-        @RequestBody ProductRequest request
-    ) {
+    public ProductResponse create(@RequestBody ProductRequest request) {
         return service.create(request);
     }
 
     @PutMapping("/{id}")
-    public ProductResponse update(
-        @PathVariable Long id,
-        @RequestBody ProductRequest request
-    ) {
+    public ProductResponse update(@PathVariable Long id, @RequestBody ProductRequest request) {
         return service.update(id, request);
     }
 

@@ -6,8 +6,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 @SpringBootApplication
 @RestController
-public class ProductService {
+public class ProductApplication {
+	
 	public static void main(String[] args) {
-		SpringApplication.run(ProductService.class, args);
+		SpringApplication.run(ProductApplication.class, args);
 	}
 }

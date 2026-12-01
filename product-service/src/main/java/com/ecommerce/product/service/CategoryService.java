@@ -42,9 +42,7 @@ public class CategoryService {
 
         if (request.parentId() != null &&
             request.parentId().equals(id)) {
-            throw new IllegalArgumentException(
-                "Category cannot be its own parent"
-            );
+            throw new IllegalArgumentException("Category cannot be its own parent");
         }
 
         updateEntity(category, request);
@@ -58,16 +56,10 @@ public class CategoryService {
     }
 
     private Category getCategory(Long id) {
-        return repository.findById(id)
-            .orElseThrow(() ->
-                new RuntimeException("Category not found: " + id)
-            );
+        return repository.findById(id).orElseThrow(() -> new RuntimeException("Category not found: " + id));
     }
 
-    private void updateEntity(
-        Category category,
-        CategoryRequest request
-    ) {
+    private void updateEntity(Category category, CategoryRequest request) {
         if (request.name() == null ||
             request.name().isBlank()) {
             throw new IllegalArgumentException("Name is required");
@@ -77,9 +69,7 @@ public class CategoryService {
 
         if (request.status() != null) {
             category.setStatus(
-                Category.CategoryStatus.valueOf(
-                    request.status().toUpperCase()
-                )
+                Category.CategoryStatus.valueOf(request.status().toUpperCase())
             );
         }
 
@@ -87,9 +77,7 @@ public class CategoryService {
             category.setParent(null);
         } else {
             if (request.parentId().equals(category.getId())) {
-                throw new IllegalArgumentException(
-                    "Category cannot be its own parent"
-                );
+                throw new IllegalArgumentException("Category cannot be its own parent");
             }
             category.setParent(getCategory(request.parentId()));
         }
@@ -99,8 +87,7 @@ public class CategoryService {
         return new CategoryResponse(
             category.getId(),
             category.getName(),
-            category.getParent() != null
-                ? category.getParent().getId() : null,
+            category.getParent() != null ? category.getParent().getId() : null,
             category.getStatus().name()
         );
     }

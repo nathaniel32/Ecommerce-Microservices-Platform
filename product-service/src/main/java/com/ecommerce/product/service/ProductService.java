@@ -12,15 +12,12 @@ import java.util.List;
 
 @Service
 @Transactional
-public class ProductServiceImpl {
+public class ProductService {
 
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
 
-    public ProductServiceImpl(
-        ProductRepository productRepository,
-        CategoryRepository categoryRepository
-    ) {
+    public ProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
     }
@@ -54,21 +51,13 @@ public class ProductServiceImpl {
     }
 
     private Product getProduct(Long id) {
-        return productRepository.findById(id)
-            .orElseThrow(() ->
-                new RuntimeException("Product not found: " + id)
-            );
+        return productRepository.findById(id).orElseThrow(() -> new RuntimeException("Product not found: " + id));
     }
 
-    private void updateEntity(
-        Product product,
-        ProductRequest request
-    ) {
+    private void updateEntity(Product product, ProductRequest request) {
         Category category = categoryRepository
             .findById(request.categoryId())
-            .orElseThrow(() ->
-                new RuntimeException("Category not found")
-            );
+            .orElseThrow(() -> new RuntimeException("Category not found"));
 
         product.setCategory(category);
     }
